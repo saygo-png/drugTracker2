@@ -63,7 +63,8 @@ in {
     drugConfigured = pkgs.callPackage ./package.nix {
       inherit (cfg) picker;
       inherit jsonConfig;
-      niceHaskell = niceHaskell.outputs.niceHaskell.${pkgs.stdenv.hostPlatform.system};
+      # Built with the user's pkgs, so drug shares their GHC and Haskell packages.
+      niceHaskell = niceHaskell.lib.forPkgs pkgs;
     };
   in
     lib.mkIf cfg.enable

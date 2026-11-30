@@ -28,8 +28,8 @@
     homeManagerModules.default = self.homeManagerModules.drugtracker2;
     homeManagerModules.drugtracker2 = (import ./home-manager.nix) niceHaskell;
 
-    packages = eachSystem (system: pkgs: rec {
-      drug = pkgs.callPackage ./package.nix {niceHaskell = niceHaskell.outputs.niceHaskell.${system};};
+    packages = eachSystem (_system: pkgs: rec {
+      drug = pkgs.callPackage ./package.nix {niceHaskell = niceHaskell.lib.forPkgs pkgs;};
       default = drug;
     });
 
